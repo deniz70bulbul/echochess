@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 import bcrypt
 
-from config import BASE_DIR, DATA_DIR, data_file
+from config import BASE_DIR, DATA_DIR, EPHEMERAL, data_file
 from store import load_json, save_json, locked, utc_now, append_audit
 from invites import consume_invite
 
@@ -121,9 +121,12 @@ def register_user(username: str, password: str, code: str):
     if find_user(username):
         return {"error": "Username already exists."}
 
-    consumed = consume_invite(code, username)
-    if consumed.get("error"):
-        return consumed
+    if EPHEMERAL and not (code or "").strip():
+        consumed = {"id": None}
+    else:
+        consumed = consume_invite(code, username)
+        if consumed.get("error"):
+            return consumed
 
     users = _load_users()
     users.append({

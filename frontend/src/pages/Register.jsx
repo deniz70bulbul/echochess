@@ -37,10 +37,6 @@ export default function Register() {
       setError('Passwords do not match.')
       return
     }
-    if (!inviteCode.trim()) {
-      setError('Invite code is required.')
-      return
-    }
 
     setSubmitting(true)
     try {
@@ -93,7 +89,7 @@ export default function Register() {
             />
           </div>
           <div>
-            <label className="block text-sm text-neutral-400">Invite code</label>
+            <label className="block text-sm text-neutral-400">Invite code (optional)</label>
             <input
               type="text"
               value={inviteCode}
